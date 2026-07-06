@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="AttackDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/attack_definition.gd" id="1_ad"]
+
+[resource]
+script = ExtResource("1_ad")
+attack_name = "enemy_basic"
+startup_frames = 10
+active_frames = 4
+recovery_frames = 14
+damage = 8.0
+knockback_force = 300.0
+knockback_angle_deg = 30.0
+hitstop_ms = 70.0
+shake_amplitude = 4.0
+hitbox_width = 48.0
+hitbox_height = 30.0
+hitbox_offset_x = 36.0
+hitbox_offset_y = -4.0

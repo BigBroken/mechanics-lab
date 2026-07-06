@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="AttackDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/attack_definition.gd" id="1_ad"]
+
+[resource]
+script = ExtResource("1_ad")
+attack_name = "jab"
+startup_frames = 4
+active_frames = 3
+recovery_frames = 8
+damage = 6.0
+knockback_force = 250.0
+knockback_angle_deg = 30.0
+hitstop_ms = 70.0
+shake_amplitude = 4.0
+hitbox_width = 44.0
+hitbox_height = 26.0
+hitbox_offset_x = 36.0
+hitbox_offset_y = -6.0

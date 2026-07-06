@@ -1,0 +1,83 @@
+[gd_scene load_steps=16 format=3]
+
+[ext_resource type="Script" path="res://scripts/enemy/enemy.gd" id="1_enemy"]
+[ext_resource type="Script" path="res://scripts/core/velocity_arbiter.gd" id="2_arbiter"]
+[ext_resource type="Script" path="res://scripts/enemy/perception.gd" id="3_perception"]
+[ext_resource type="Script" path="res://scripts/enemy/utility_brain.gd" id="4_brain"]
+[ext_resource type="Script" path="res://scripts/enemy/locomotion.gd" id="5_locomotion"]
+[ext_resource type="Script" path="res://scripts/enemy/enemy_attack.gd" id="6_enemy_attack"]
+[ext_resource type="Script" path="res://scripts/player/attack_controller.gd" id="7_attack"]
+[ext_resource type="Script" path="res://scripts/core/health.gd" id="8_health"]
+[ext_resource type="Script" path="res://scripts/core/hitbox.gd" id="9_hitbox"]
+[ext_resource type="Script" path="res://scripts/core/hurtbox.gd" id="10_hurtbox"]
+[ext_resource type="Script" path="res://scripts/ui/score_readout.gd" id="11_readout"]
+[ext_resource type="Resource" path="res://resources/attacks/enemy_basic.tres" id="12_basic"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(36, 44)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hit"]
+size = Vector2(48, 30)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hurt"]
+size = Vector2(36, 44)
+
+[node name="Enemy" type="CharacterBody2D" groups=["actors", "enemies"]]
+script = ExtResource("1_enemy")
+team = 1
+
+[node name="Visual" type="ColorRect" parent="."]
+offset_left = -18.0
+offset_top = -22.0
+offset_right = 18.0
+offset_bottom = 22.0
+color = Color(0.9, 0.2, 0.2, 1)
+mouse_filter = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_body")
+
+[node name="VelocityArbiter" type="Node" parent="."]
+script = ExtResource("2_arbiter")
+
+[node name="Perception" type="Node" parent="."]
+script = ExtResource("3_perception")
+
+[node name="UtilityBrain" type="Node" parent="."]
+script = ExtResource("4_brain")
+
+[node name="Locomotion" type="Node" parent="."]
+script = ExtResource("5_locomotion")
+
+[node name="EnemyAttack" type="Node" parent="."]
+script = ExtResource("6_enemy_attack")
+
+[node name="AttackController" type="Node" parent="."]
+script = ExtResource("7_attack")
+attack_light = ExtResource("12_basic")
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("8_health")
+tweaker_category = "Enemy Vitals"
+tweaker_scope = "enemy"
+max_health = 40.0
+
+[node name="Hitbox" type="Area2D" parent="."]
+script = ExtResource("9_hitbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+shape = SubResource("RectangleShape2D_hit")
+
+[node name="Hurtbox" type="Area2D" parent="."]
+script = ExtResource("10_hurtbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("RectangleShape2D_hurt")
+
+[node name="ScoreReadout" type="Label" parent="."]
+offset_left = -52.0
+offset_top = -118.0
+offset_right = 68.0
+offset_bottom = -30.0
+theme_override_font_sizes/font_size = 10
+script = ExtResource("11_readout")
